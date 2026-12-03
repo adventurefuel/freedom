@@ -12,7 +12,7 @@ Static site for Freedom Ministries (Garden City, MI). Built and hosted by Advent
 
 ## Hosting
 
-Render static site. No build step; publish path is the repo root. Every push to `main` deploys.
+Render static site (service `freedom-ministries`). No build step; publish path is the repo root. Every push to `main` deploys.
 
 ## To do
 
