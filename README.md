@@ -15,4 +15,4 @@ Render static site. No build step; publish path is the repo root. Every push to 
 ## To do
 
 - Create the `freedom-ministries` Supabase project, run `supabase/schema.sql`, put the URL and key in `js/config.js`.
-- Point welcome2freedom.com at Render (moving off Squarespace), then regenerate the QR code in `img/fm-resources-qr.svg` to `https://www.welcome2freedom.com/resources/`.
+- welcome2freedom.com points at Render (DNS on GoDaddy/NS1). The QR code in `img/fm-resources-qr.svg` goes to https://www.welcome2freedom.com/resources/.
