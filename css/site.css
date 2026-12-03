@@ -190,3 +190,22 @@ legend{font-size:14px;font-weight:600;padding:0}
   .nav{gap:16px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.res{transition:none}}
+
+/* mobile menu */
+.menu-btn{display:none;position:relative;z-index:60;width:52px;height:52px;border-radius:14px;border:2px solid rgba(255,255,255,.35);background:rgba(9,28,88,.55);color:#fff;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.menu-btn .i-close{display:none}
+@media (max-width:760px){
+  .site-header .wrap{flex-wrap:nowrap}
+  .brand{position:relative;z-index:60}
+  .brand img{width:46px;height:46px}.brand span{font-size:20px}
+  .menu-btn{display:flex}
+  .nav{display:none}
+  .site-header.open .nav{display:flex;position:fixed;inset:0;z-index:50;background:var(--navy);flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:center;gap:0;padding:104px 28px 40px;overflow-y:auto}
+  .site-header.open .nav a{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:42px;line-height:1.1;letter-spacing:.5px;text-transform:uppercase;color:#fff;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+  .site-header.open .nav a:hover,.site-header.open .nav a.current{color:var(--gold)}
+  .site-header.open .nav .btn{margin-top:28px;border:0;border-radius:16px;padding:20px;font-size:28px;color:var(--navy);text-align:center}
+  .site-header.open .menu-btn{border-color:var(--gold);color:var(--gold);background:transparent}
+  .site-header.open .menu-btn .i-open{display:none}
+  .site-header.open .menu-btn .i-close{display:block}
+  body.menu-open{overflow:hidden}
+}

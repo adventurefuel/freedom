@@ -1,4 +1,20 @@
 (function () {
+  var header = document.querySelector(".site-header");
+  var btn = header && header.querySelector(".menu-btn");
+  if (!btn) return;
+  function set(open) {
+    header.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  btn.addEventListener("click", function () { set(!header.classList.contains("open")); });
+  header.querySelectorAll(".nav a").forEach(function (a) { a.addEventListener("click", function () { set(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && header.classList.contains("open")) { set(false); btn.focus(); } });
+  window.matchMedia("(min-width: 761px)").addEventListener("change", function (m) { if (m.matches) set(false); });
+})();
+
+(function () {
   var cfg = window.FM_CONFIG || {};
   var useDb = !!(cfg.supabaseUrl && cfg.supabaseKey);
 
