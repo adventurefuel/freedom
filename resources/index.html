@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/site.css?v=4">
 </head>
 <body>
 <a class="skip" href="#directory">Skip to resources</a>
@@ -29,9 +29,12 @@
         <svg class="i-close" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
       <nav class="nav" id="main-nav" aria-label="Main">
-        <a href="/">Home</a>
-        <a class="current" href="/resources/" aria-current="page">Resources</a>
-        <a href="#connect">Contact</a>
+        <a class="mobile-only" href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/groups/">Groups</a>
+        <a href="/resources/" class="current" aria-current="page">Resources</a>
+        <a href="/give/">Give</a>
+        <a href="/contact/">Contact</a>
         <a class="btn btn-gold" href="/#visit">Plan your visit</a>
       </nav>
     </div>
@@ -167,12 +170,17 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <span>Freedom Ministries · 6443 Merriman Rd., Garden City, MI 48135</span>
-    <span>Community resource links — please confirm current services directly with each provider.</span>
+    <span class="foot-brand"><img src="/img/fm-logo.webp" alt=""><span>FREEDOM MINISTRIES</span></span>
+    <span>6443 Merriman Rd., Garden City, MI 48135<br><a href="tel:+13133992532">(313) 399-2532</a> · <a href="mailto:freedom.ministries4you@gmail.com">freedom.ministries4you@gmail.com</a></span>
+    <span class="foot-links">
+      <a href="/about/">About</a><a href="/groups/">Groups</a><a href="/give/">Give</a><a href="/resources/">Resources</a>
+      <a href="https://www.facebook.com/share/1FRJhGbt16/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.instagram.com/freedom1ministries" target="_blank" rel="noopener">Instagram</a>
+    </span>
   </div>
 </footer>
 
-<script src="/js/config.js"></script>
-<script src="/js/site.js" defer></script>
+<script src="/js/config.js?v=4"></script>
+<script src="/js/site.js?v=4" defer></script>
 </body>
 </html>

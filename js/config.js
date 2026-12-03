@@ -4,5 +4,8 @@
 window.FM_CONFIG = {
   supabaseUrl: "",
   supabaseKey: "",
-  fallbackEmail: "freedom.ministries4you@gmail.com"
+  fallbackEmail: "freedom.ministries4you@gmail.com",
+  // Paste the church's online giving link here (Cash App, PayPal, Tithe.ly, Givelify...).
+  // While empty, the Give page says online giving is coming soon.
+  giveUrl: ""
 };

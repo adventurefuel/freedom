@@ -18,24 +18,44 @@
   var cfg = window.FM_CONFIG || {};
   var useDb = !!(cfg.supabaseUrl && cfg.supabaseKey);
 
-  var tables = { prayer: "prayer_requests", visit: "visit_requests" };
+  var tables = { prayer: "prayer_requests", visit: "visit_requests", contact: "contact_messages" };
+
+  // Give page: show the online giving button once a link is set in config.js
+  var giveBtn = document.querySelector("[data-give-link]");
+  if (giveBtn && cfg.giveUrl) {
+    giveBtn.href = cfg.giveUrl; giveBtn.hidden = false;
+    var soon = document.querySelector("[data-give-soon]"); if (soon) soon.hidden = true;
+  }
+
+  // Contact page: prefill from ?topic= (links on the Groups page)
+  var topic = new URLSearchParams(location.search).get("topic");
+  var names = { children: "Children’s Ministry", outreach: "Community Outreach", marriage: "Marriage Ministry", singles: "Singles Ministry", youth: "Youth Ministry" };
+  var msg = document.querySelector('form[data-form="contact"] textarea[name="message"]');
+  if (msg && topic && names[topic]) msg.value = "Hi! I'd like to learn more about the " + names[topic] + ".";
 
   function payload(kind, f) {
     if (kind === "prayer") {
       return { name: f.name.value.trim() || null, request: f.request.value.trim() };
+    }
+    if (kind === "contact") {
+      return { name: f.name.value.trim(), contact: f.contact.value.trim(), message: f.message.value.trim() };
     }
     var svc = f.querySelector('input[name="service"]:checked');
     return { name: f.name.value.trim(), contact: f.contact.value.trim(), service: svc ? svc.value : null };
   }
 
   function valid(kind, data) {
-    return kind === "prayer" ? !!data.request : !!(data.name && data.contact);
+    if (kind === "prayer") return !!data.request;
+    if (kind === "contact") return !!(data.name && data.contact && data.message);
+    return !!(data.name && data.contact);
   }
 
   function mailto(kind, data) {
-    var subject = kind === "prayer" ? "Prayer request" : "Plan my visit";
+    var subject = { prayer: "Prayer request", visit: "Plan my visit", contact: "Message from the website" }[kind];
     var body = kind === "prayer"
       ? "Name: " + (data.name || "(not given)") + "\n\n" + data.request
+      : kind === "contact"
+      ? "Name: " + data.name + "\nContact: " + data.contact + "\n\n" + data.message
       : "Name: " + data.name + "\nContact: " + data.contact + "\nPlanning to come to: " + data.service;
     window.location.href = "mailto:" + cfg.fallbackEmail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   }
@@ -54,7 +74,7 @@
       if (form.website && form.website.value) return; // bot trap
       var data = payload(kind, form);
       if (!valid(kind, data)) {
-        status.textContent = kind === "prayer" ? "Please share your request." : "Please add your name and a phone or email.";
+        status.textContent = kind === "prayer" ? "Please share your request." : kind === "contact" ? "Please add your name, a way to reach you and a message." : "Please add your name and a phone or email.";
         return;
       }
       if (!useDb) { mailto(kind, data); done(form); return; }

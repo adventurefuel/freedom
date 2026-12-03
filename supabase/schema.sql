@@ -35,3 +35,18 @@ revoke all on public.prayer_requests from anon;
 revoke all on public.visit_requests  from anon;
 grant insert (name, request) on public.prayer_requests to anon;
 grant insert (name, contact, service) on public.visit_requests to anon;
+
+create table if not exists public.contact_messages (
+  id          bigint generated always as identity primary key,
+  created_at  timestamptz not null default now(),
+  name        text not null check (char_length(name) between 1 and 120),
+  contact     text not null check (char_length(contact) between 3 and 160),
+  message     text not null check (char_length(message) between 1 and 4000),
+  status      text not null default 'new'
+);
+alter table public.contact_messages enable row level security;
+create policy "website can submit contact messages"
+  on public.contact_messages for insert to anon
+  with check (status = 'new');
+revoke all on public.contact_messages from anon;
+grant insert (name, contact, message) on public.contact_messages to anon;
